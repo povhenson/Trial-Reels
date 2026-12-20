@@ -69,8 +69,7 @@ tagged and the story marked as gifted. That is the whole offer for now:
   brand lists for creators. Skip a brand whose only address is a generic inbox
   (`info@`, `support@`, `hello@`, `contact@`, `sales@`, customer service): do
   not pitch it, and list it in the run report in case Henson wants to write
-  himself. Tell the scout the same, because its own instructions still accept
-  a general inbox as second best.
+  himself (the scout returns these under `generic_inbox_only`).
 - The brand ships to Canada, and that has been verified. Henson is in Ontario,
   so "probably ships" is not enough: the scout's `ships_to` must show it from
   the brand itself (a shipping page or FAQ that names Canada, a Canadian
@@ -106,7 +105,8 @@ A teenager-friendly creator writing to a small brand: casual, sharp, short.
   draft check counts them too). A follow-up is at most 70. Cut before you
   pad: who he is, the numbers, the ask, the way out.
 - Nothing that sounds machine-written. Never use "I hope this finds you
-  well", "delve", "testament", "thrilled" or "elevate", in any form, and
+  well", "delve", "testament", "thrilled" or "elevate", in any form (the
+  draft check refuses them; the list is `banned_words` in the config), and
   leave out their cousins too ("excited to reach out", "I came across your
   brand", "seamless", "game-changer", "synergy"). Write the way a teenager
   would type it to a person.
