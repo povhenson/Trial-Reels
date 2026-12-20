@@ -742,6 +742,12 @@ def check_draft(cfg, kind, subject, body):
     for phrase in STALE_PHRASES:
         if phrase in lowered:
             problems.append(f"drop the phrase {phrase!r}")
+    # config "banned_words": word stems that mark a text as machine-written;
+    # "elevat" catches elevate, elevates, elevating
+    for stem in cfg.get("banned_words") or []:
+        hit = re.search(r"\b" + re.escape(stem.lower()) + r"\w*", lowered)
+        if hit:
+            problems.append(f"drop the word {hit.group(0)!r}: it reads as machine-written")
 
     signoff = cfg.get("signoff") or []
     filled = [ln for ln in lines if ln]
@@ -1317,7 +1323,8 @@ def cmd_selftest(args, cfg):
 
         # draft text: nothing shaped like a web address, no leftovers, nothing personal
         dcfg = dict(cfg, subject_markers=["gifted collab", "story feature"],
-                    signoff=["Henson", "@pov_henson"], max_words={"pitch": 150, "followup": 70})
+                    signoff=["Henson", "@pov_henson"], max_words={"pitch": 150, "followup": 70},
+                    banned_words=["delv", "testament", "thrill", "elevat"])
         good = ("Hey Acme team,\n\nI'm Henson. I make short POV videos as @pov_henson (9.3k "
                 "followers). 8 of my reels passed 1M views, and the biggest is at 3.1M, e.g. in "
                 "the U.S. at 9 a.m.\n\nWould you be open to sending one over?\n\n"
@@ -1334,6 +1341,12 @@ def cmd_selftest(args, cfg):
         assert check_draft(dcfg, "pitch", "story feature at acme.com?", good)
         assert check_draft(dcfg, "pitch", "quick question", good), "a pitch subject needs a marker"
         assert check_draft(dcfg, "pitch", "", good)
+        for bad in ("I'm thrilled.", "Let me delve in.", "It Elevates everything.",
+                    "A testament to you."):
+            for kind in DRAFT_KINDS:
+                assert check_draft(dcfg, kind, subj, good.replace("Would you", bad + " Would you")), bad
+        assert check_draft(dict(dcfg, banned_words=[]), "pitch", subj,
+                           good.replace("Would you", "I'm thrilled. Would you")) == []
         assert check_draft(dcfg, "pitch", subj, good.replace("Acme", "<Brand>"))
         assert check_draft(dcfg, "pitch", subj, good.replace("Would you", "<one reason\nfrom the product> Would you"))
         sized = good.replace("one over?", "one over? [ADD SIZE]")

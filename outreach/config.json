@@ -25,5 +25,11 @@
   "gmail_label": "Brand Outreach",
   "gmail_label_id": "Label_1",
   "gmail_replied_label": "Brand Outreach/Replied",
-  "gmail_replied_label_id": "Label_2"
+  "gmail_replied_label_id": "Label_2",
+  "banned_words": [
+    "delv",
+    "testament",
+    "thrill",
+    "elevat"
+  ]
 }

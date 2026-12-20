@@ -23,7 +23,12 @@ because they have been contacted already.
   cubes, puzzles, games, room decor, sports gear.
 - It is small or mid-sized and sells direct, the kind of brand that works with
   small creators. Leave out household names unless the request asks for one.
-- It ships to Canada or the United States.
+- It ships to Canada, and you saw that from the brand itself: a shipping page
+  or FAQ that names Canada, a Canadian storefront or checkout, prices in CAD,
+  or a brand based in Canada. Leave out a brand when you could not confirm it.
+- Best of all is a brand that shows it works with creators: a creator, PR or
+  ambassador page on its own website, or a product it launched recently. Look
+  for these first and say which you saw in `creator_signal`.
 - It is suitable for an audience of teenagers. Never suggest alcohol, tobacco,
   vapes, cannabis, gambling or betting, weapons, dating or adult products,
   diet or weight-loss products, supplements, peptides, energy drinks, crypto
@@ -40,10 +45,12 @@ because they have been contacted already.
   say so in `email_is_for`; it will be checked a second time.
 - Never guess, complete or construct an address from a pattern. If you did not
   see it, you do not have it.
-- Prefer an address meant for partnerships: collabs@, pr@, press@, marketing@,
-  partnerships@, influencers@. Next best is the general inbox: hello@, info@,
-  contact@. Use support@ or a customer-service address only when the brand
-  says to write there for every enquiry.
+- Report only an address meant for creators or press: pr@, press@,
+  influencers@, creators@, partnerships@, collabs@, marketing@, or a named
+  person the page lists for creators. A generic inbox (info@, hello@,
+  contact@, sales@, support@, customer service) is not enough: if that is all
+  the brand publishes, list the brand under `generic_inbox_only` and do not
+  count it towards the number asked for.
 - If the brand takes creators only through a form or an ambassador platform,
   it has no address for us. List it under `apply_by_form` with the link.
 
@@ -77,12 +84,16 @@ Send back JSON and nothing else:
       "freemail": false,
       "email_is_for": "what the page says the address is for",
       "email_found_at": "the URL where the address is shown",
-      "ships_to": "what you saw about shipping to Canada or the US",
+      "ships_to": "what you saw about shipping to Canada, and the URL where you saw it",
+      "creator_signal": "creator, PR or ambassador page, or recent launch, with its URL; empty if none",
       "contact_name": "a named contact for creators, if the page gives one, else empty"
     }
   ],
   "apply_by_form": [
     {"brand": "Name", "website": "example.com", "link": "URL of the form"}
+  ],
+  "generic_inbox_only": [
+    {"brand": "Name", "website": "example.com", "email": "info@example.com"}
   ]
 }
 ```
