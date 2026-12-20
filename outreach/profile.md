@@ -60,7 +60,19 @@ tagged and the story marked as gifted. That is the whole offer for now:
   room decor, sports gear.
 - Mostly small and mid-sized brands. A well-known brand is fine now and then:
   at most one in a run, and only on days of the month that divide by 3.
-- The brand ships to Canada or the United States.
+- The brand ships to Canada, and that has been verified. Henson is in Ontario,
+  so "probably ships" is not enough: the scout's `ships_to` must show it from
+  the brand itself (a shipping page or FAQ that names Canada, a Canadian
+  storefront or checkout, prices in CAD, or a brand based in Canada). If it is
+  unconfirmed, or the brand only ships within the United States, skip the
+  brand. Tell the scout to look for this and to say where it saw it.
+- Henson has no history with the brand. Before drafting, search Gmail for the
+  brand's domain (`from:<domain> OR to:<domain>`) and for its name in quotes.
+  Any earlier conversation, in either direction and however old, means skip
+  it: a cold pitch to someone he has already talked to reads badly, and the
+  earlier thread is his to pick up. Newsletters and order notices count too.
+  Do the same before a follow-up or an answer: read the whole thread first, so
+  a draft never repeats or contradicts what was already said.
 - Never: alcohol, tobacco, vapes, cannabis, gambling or betting, weapons,
   dating or adult products, diet or weight-loss products, supplements,
   peptides, energy drinks, crypto or trading, apps that write schoolwork.
@@ -127,13 +139,11 @@ Henson
 Each one is a reply in the same thread, worded differently from the last, and
 adds one small thing instead of repeating the pitch.
 
-1. Day 3: a two-line nudge. Restate the ask in one sentence.
-2. Day 7: name one reel from the list above, with its views, so they have
-   something specific to look for on his page. No link.
-3. Day 14: ask whether there is a better person or address for creator
-   requests. Add: if it is not a fit, they can say so and he will stop writing.
-4. Day 30: a short check-in. Mention a fresh number only if this file has one.
-5. Day 60: the last one. Say it is the last note and that the offer stands if
+1. Day 4: a short nudge. Restate the ask in one sentence and name one reel
+   from the list above, with its views, so they have something specific to
+   look for on his page. No link.
+2. Day 12: the last one. Ask whether there is a better person or address for
+   creator requests, say it is the last note, and that the offer stands if
    they ever want a story feature.
 
 Never guilt-trip, never write "per my last email", never pretend they replied.

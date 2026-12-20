@@ -6,11 +6,8 @@
   "max_unsent_pitch_drafts": 21,
   "max_unsent_followup_drafts": 40,
   "followup_days": [
-    3,
-    7,
-    14,
-    30,
-    60
+    4,
+    12
   ],
   "min_days_between_emails": 2,
   "subject_markers": [
