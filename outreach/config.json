@@ -1,0 +1,24 @@
+{
+  "tracker_title": "Brand Outreach Tracker",
+  "tracker_tab": "Tracker",
+  "timezone": "America/Toronto",
+  "new_pitches_per_run": 7,
+  "max_unsent_pitch_drafts": 21,
+  "max_unsent_followup_drafts": 40,
+  "followup_days": [
+    3,
+    7,
+    14,
+    30,
+    60
+  ],
+  "min_days_between_emails": 2,
+  "subject_markers": [
+    "gifted collab",
+    "story feature"
+  ],
+  "gmail_label": "Brand Outreach",
+  "gmail_label_id": "Label_1",
+  "gmail_replied_label": "Brand Outreach/Replied",
+  "gmail_replied_label_id": "Label_2"
+}
