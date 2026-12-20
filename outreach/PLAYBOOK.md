@@ -36,9 +36,46 @@ emails sound) and `outreach/config.json` (numbers and IDs).
 8. **When something fails, say so.** Do not improvise a replacement for a
    missing tool or a refused step. Finish the steps that are still safe and
    put the failure at the top of the report.
+9. **Every draft is checked before it is saved, and holds no web address.**
+   "Writing a draft" below says how and why.
 
 Gmail calls return a lot of text. Use the smallest view that answers the
 question: each step says which.
+
+## Writing a draft
+
+Every email goes through these two steps, whatever kind it is.
+
+1. Check the text before Gmail sees it:
+
+   ```
+   python3 outreach/tracker.py check-draft --kind <pitch|followup|reply> --subject "<subject>" <<'BODY'
+   <the body, exactly as you will save it>
+   BODY
+   ```
+
+   (`--file <path>` reads the body from a file instead.) It answers `ok`, or
+   `REFUSED` with what to fix. Fix the text and check it again. Create no
+   draft whose text has not passed: once Henson presses send, a web address,
+   a placeholder left over from the model, or a phone number cannot be taken
+   back.
+2. `create_draft` with exactly the text that passed, as a plain-text `body`.
+   Never use `htmlBody`, attachments or `includeSignature`.
+
+**No web addresses, ever.** When the Gmail connector saves a draft, it
+rewrites every address it recognises (an `https://` link, a `www.` address,
+even a bare `instagram.com/pov_henson`) into a long `google.com/url?q=...`
+redirect link.
+It does this to plain text and to the target of an HTML link, when a draft is
+created and when it is updated, and the brand would receive the result.
+Handles are left alone. So point to Henson's pages by handle, and when a brand
+asks for a link, give the handle and put the address in the report for Henson
+to paste in before he sends.
+
+For an answer or a follow-up, `replyToMessageId` puts the draft in the thread,
+and Gmail adds the earlier email underneath by itself: write only the new
+text. Always pass `to`. The result's `threadId` must be the thread you replied
+in. If it is not, put that at the top of the report.
 
 ## Step 0: set up
 
@@ -152,9 +189,10 @@ follow-up draft becomes `stopped`, which ends follow-ups for that brand.
 
    Write the one-line summary in your own words. Do not paste their text into
    the tracker.
-6. For a real reply: `create_draft` with `replyToMessageId` set to their newest
-   message, `to` set to that message's sender, subject `Re: <subject>`, and a
-   plain-text body written to `profile.md`. Copy the address from `get_thread`,
+6. For a real reply: write the answer to `profile.md`, check it
+   (`--kind reply`), then `create_draft` with `replyToMessageId` set to their
+   newest message, `to` set to that message's sender, subject
+   `Re: <subject>`, and the body. Copy the address from `get_thread`,
    never from a search result: search previews can show an altered address.
    If the row was waiting on a follow-up draft, that draft is now out of
    date: write the answer anyway and ask Henson in the report to delete the
@@ -175,11 +213,14 @@ follow-up draft becomes `stopped`, which ends follow-ups for that brand.
    that an email Henson sent on his own is counted. If the thread has a
    message that is not his and `seen` calls it new, handle it as a reply
    (step 3.5) and draft no follow-up.
-3. Run `due` again. For each row it still lists: `create_draft` with
-   `replyToMessageId` set to Henson's newest email in the thread, `to` set to
-   the address that email went to (from `get_thread`), subject
-   `Re: <the pitch's subject>`, and the follow-up that `profile.md` describes
-   for that number. Then `python3 outreach/tracker.py mark <row> followup-drafted`.
+3. Run `due` again. For each row it still lists: write the follow-up that
+   `profile.md` describes for that number and check it (`--kind followup`).
+   Then `create_draft` with `replyToMessageId` set to Henson's newest email in
+   the thread, `to` set to the address that email went to (from `get_thread`),
+   subject `Re: <the pitch's subject>`, and the body. If the result's
+   `threadId` is the row's thread,
+   `python3 outreach/tracker.py mark <row> followup-drafted`. If it is not,
+   do not mark the row, and report it.
 
 Then write the tracker (step 6) before starting on new pitches.
 
@@ -211,10 +252,10 @@ Then write the tracker (step 6) before starting on new pitches.
    - Search Gmail for `from:<domain> OR to:<domain>` (`THREAD_VIEW_IDS_ONLY`).
      Any result means Henson has dealt with this brand already: skip it.
    - Check it against "Which brands" in `profile.md`. When in doubt, skip.
-4. Write the pitch to `profile.md` and `create_draft` it (`to`, `subject`,
-   plain-text `body`; no attachments). The subject must contain one of the
-   `subject_markers` in the config: replies are found by those words. Then
-   record it:
+4. Write the pitch to `profile.md`, check it (`--kind pitch`, with its
+   subject) and `create_draft` it (`to`, `subject`, `body`). The subject must
+   contain one of the `subject_markers` in the config: replies are found by
+   those words, and the check refuses a pitch without one. Then record it:
 
    ```
    python3 outreach/tracker.py add --brand "<name>" --category "<category>" \
@@ -247,11 +288,20 @@ does anything else.
 
 ## Step 7: report
 
-Keep it short and put what needs Henson first.
+Before you write it, look for a draft with a mangled link: Gmail `list_drafts`
+with the query `"google.com/url" newer_than:2d`. `{}` is the good answer. If
+it lists a draft this run created, or one on a thread the tracker knows
+(`tracker.py find --thread-id`), a web address got past the check and Gmail
+rewrote it. Leave the draft alone (rule 1) and put it first in the report, by
+brand, so that Henson takes the link out before he sends it. Any other draft
+it lists is Henson's own: ignore it.
+
+Keep the report short and put what needs Henson first.
 
 1. **Needs you**: each new reply (brand, what they said in one line, whether a
-   draft is waiting, what he has to add to it such as an address or a size),
-   then anything flagged in step 3.7, then failures and `PROBLEM` lines.
+   draft is waiting, what he has to add to it such as an address, a size or a
+   link they asked for, with the address to paste), then anything flagged in
+   step 3.7, then failures and `PROBLEM` lines.
 2. **Drafts waiting in Gmail**: new pitches (brand, product), follow-ups
    (brand, which number), answers. Say how many drafts are waiting in all.
 3. **What changed**: pitches found sent, drafts found deleted, bounces (ask
@@ -266,7 +316,8 @@ Send none otherwise.
 
 ## Changing how it behaves
 
-- Numbers (pitches per run, follow-up days, the caps on unsent drafts):
+- Numbers (pitches per run, follow-up days, the caps on unsent drafts, the
+  word limits and the sign-off that the draft check insists on):
   `outreach/config.json`.
 - What Henson offers, which brands, how the emails read: `outreach/profile.md`.
 - To stop follow-ups for one brand, Henson can delete its follow-up draft or

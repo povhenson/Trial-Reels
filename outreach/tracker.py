@@ -9,6 +9,11 @@ here, reports what it saw in Gmail through `sync`, `mark` and `add`, asks for a
 The status rules and all the date arithmetic live in this file, so a run never
 works them out by hand. Nothing here touches the network; the working copy is
 a JSON file in a scratch folder (--state, or the OUTREACH_STATE variable).
+
+`check-draft` is the one command that needs no working copy: it reads an
+email's text before the text is saved as a Gmail draft, and refuses anything
+shaped like a web address (Gmail would rewrite it into a redirect link), a
+placeholder left over from the model, or personal details.
 """
 
 import argparse
@@ -94,6 +99,24 @@ TEXT_KEYS = {"brand", "category", "ask", "reply", "notes", "email_source", "thre
 MAX_BRIDGE = 6
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 THREAD_RE = re.compile(r"^[0-9a-f]{8,32}$")
+
+# What `check-draft` looks for in an email before it is saved as a draft.
+# The Gmail connector rewrites every web address it recognises into a Google
+# redirect link when it saves a draft (plain text and HTML links alike), so a
+# draft must not hold anything shaped like one: no scheme, no www, no name.tld.
+# "3.1M", "9.3k", "U.S." and "e.g." are not addresses; an @handle is fine.
+URL_RE = re.compile(r"(?i)(?:https?://|\bwww\.)\S*")
+DOMAIN_RE = re.compile(r"(?<![A-Za-z0-9@._\-])(?:[A-Za-z0-9\-]+\.)+[A-Za-z]{2,}(?![A-Za-z0-9])")
+ANGLE_RE = re.compile(r"<[^<>]{1,120}>")
+SQUARE_RE = re.compile(r"\[[^\[\]\n]{1,80}\]")
+PHONE_RE = re.compile(r"(?<![\d.])(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)")
+POSTAL_RE = re.compile(r"\b[A-Za-z]\d[A-Za-z][ \-]?\d[A-Za-z]\d\b")
+STATE_ZIP_RE = re.compile(r"\b[A-Z]{2},?\s+\d{5}(?:-\d{4})?\b")
+STREET_RE = re.compile(
+    r"\b\d{1,6}\s+(?:[A-Z][A-Za-z']+\s+){1,3}"
+    r"(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Boulevard|Blvd|Court|Crt|Crescent|Cres|Lane|Ln|Way)\b")
+STALE_PHRASES = ("hope this finds you well", "hope this email finds you", "per my last email")
+DRAFT_KINDS = ("pitch", "followup", "reply")
 
 
 class Refused(Exception):
@@ -669,6 +692,79 @@ def committed(state):
         r["dirty"], r["new"] = [], False
 
 
+# ---------- draft text ----------
+
+def address_like(text):
+    """Everything in the text that Gmail could take for a web address."""
+    found = [m.group(0) for m in URL_RE.finditer(text)]
+    rest = URL_RE.sub(" ", text)
+    found += [m.group(0) for m in DOMAIN_RE.finditer(rest)]
+    return found
+
+
+def check_draft(cfg, kind, subject, body):
+    """Problems that stop an email from being saved as a draft; [] when it is fine."""
+    problems = []
+    subject = (subject or "").strip()
+    text = body.replace("\r\n", "\n").strip()
+    if not text:
+        return ["the body is empty"]
+
+    for where, value in (("subject", subject), ("body", text)):
+        hits = address_like(value)
+        if hits:
+            problems.append(
+                f"the {where} has something shaped like a web address ({', '.join(hits[:4])}). "
+                "Gmail would turn it into a Google redirect link. Take it out and point to "
+                "the handle instead, or put a space after the full stop if it is a typo")
+        left = [" ".join(x.split()) for x in ANGLE_RE.findall(value)]
+        if left:
+            problems.append(f"the {where} still has a placeholder from the model: {', '.join(left[:4])}")
+
+    if kind != "reply":
+        left = SQUARE_RE.findall(subject + "\n" + text)
+        if left:
+            problems.append(f"square-bracket placeholders belong in answers only: {', '.join(left[:4])}")
+
+    for name, rx in (("a phone number", PHONE_RE), ("a postal code", POSTAL_RE),
+                     ("a postal code", STATE_ZIP_RE), ("a street address", STREET_RE)):
+        m = rx.search(text)
+        if m:
+            problems.append(f"the body has what looks like {name} ({m.group(0)}). Nothing personal "
+                            "goes into a draft: use a placeholder such as [ADD SHIPPING ADDRESS]")
+
+    lines = [ln.strip() for ln in text.split("\n")]
+    if any(ln.startswith(("#", "* ", "- ", "\u2022")) for ln in lines) or "**" in text:
+        problems.append("plain text only: no headings, bullet lists or bold")
+    if "!!" in text:
+        problems.append("no exclamation marks in a row")
+    lowered = text.lower()
+    for phrase in STALE_PHRASES:
+        if phrase in lowered:
+            problems.append(f"drop the phrase {phrase!r}")
+
+    signoff = cfg.get("signoff") or []
+    filled = [ln for ln in lines if ln]
+    if signoff and filled[-len(signoff):] != signoff:
+        problems.append("the body must end with the sign-off, one per line: " + " / ".join(signoff))
+
+    words = len(text.split())
+    limit = (cfg.get("max_words") or {}).get(kind)
+    if limit and words > limit:
+        problems.append(f"{words} words; a {kind} is at most {limit}")
+
+    if "\n" in subject or len(subject) > 100:
+        problems.append("the subject must be one line of at most 100 characters")
+    if kind == "pitch":
+        markers = [m.lower() for m in cfg.get("subject_markers") or []]
+        if not subject:
+            problems.append("a pitch needs a subject")
+        elif markers and not any(m in subject.lower() for m in markers):
+            problems.append("the subject must contain one of: " + ", ".join(markers)
+                            + " (replies are found by those words)")
+    return problems
+
+
 # ---------- command line ----------
 
 def line(r, extra=""):
@@ -940,6 +1036,18 @@ def cmd_localdate(args, cfg):
     print(iso_minute(to_local(args.ts, cfg["timezone"])))
 
 
+def cmd_check_draft(args, cfg):
+    if args.file:
+        with open(args.file, encoding="utf-8") as f:
+            body = f.read()
+    else:
+        body = sys.stdin.read()
+    problems = check_draft(cfg, args.kind, args.subject, body)
+    if problems:
+        raise Refused("do not save this draft yet:\n  - " + "\n  - ".join(problems))
+    print(f"ok: {args.kind}, {len(body.split())} words")
+
+
 def cmd_selftest(args, cfg):
     cfg = dict(cfg, followup_days=[3, 7, 14, 30, 60], min_days_between_emails=2,
                new_pitches_per_run=7, max_unsent_pitch_drafts=21,
@@ -1207,6 +1315,49 @@ def cmd_selftest(args, cfg):
         assert check_candidate(shop, "Knit Two", "knit.co", "knit@gmail.com", allow_freemail=True)
         assert check_candidate(shop, "Tee", "tee.myshopify.com", "hi@tee.com")
 
+        # draft text: nothing shaped like a web address, no leftovers, nothing personal
+        dcfg = dict(cfg, subject_markers=["gifted collab", "story feature"],
+                    signoff=["Henson", "@pov_henson"], max_words={"pitch": 150, "followup": 70})
+        good = ("Hey Acme team,\n\nI'm Henson. I make short POV videos as @pov_henson (9.3k "
+                "followers). 8 of my reels passed 1M views, and the biggest is at 3.1M, e.g. in "
+                "the U.S. at 9 a.m.\n\nWould you be open to sending one over?\n\n"
+                "You can see the videos on Instagram or TikTok at @pov_henson.\n\n"
+                "Thanks,\nHenson\n@pov_henson")
+        subj = "gifted collab? @pov_henson"
+        assert check_draft(dcfg, "pitch", subj, good) == []
+        assert check_draft(dcfg, "followup", "", good) == []
+        assert check_draft(dcfg, "reply", "", good.replace("\n", "\r\n")) == []
+        for bad in ("https://www.instagram.com/pov_henson/", "www.instagram.com/pov_henson",
+                    "instagram.com/pov_henson", "tiktok.com/@pov_henson", "maple.ca",
+                    "Booking.com", "gifted.Thanks", "HTTP://x"):
+            assert check_draft(dcfg, "pitch", subj, good.replace("Would you", bad + " Would you")), bad
+        assert check_draft(dcfg, "pitch", "story feature at acme.com?", good)
+        assert check_draft(dcfg, "pitch", "quick question", good), "a pitch subject needs a marker"
+        assert check_draft(dcfg, "pitch", "", good)
+        assert check_draft(dcfg, "pitch", subj, good.replace("Acme", "<Brand>"))
+        assert check_draft(dcfg, "pitch", subj, good.replace("Would you", "<one reason\nfrom the product> Would you"))
+        sized = good.replace("one over?", "one over? [ADD SIZE]")
+        assert check_draft(dcfg, "pitch", subj, sized) and check_draft(dcfg, "followup", "", sized)
+        assert check_draft(dcfg, "reply", "", sized) == []
+        assert check_draft(dcfg, "reply", "", good.replace("one over?", "Write to hi@acme.com.")) == []
+        assert check_draft(dcfg, "pitch", subj, good.replace("\nHenson\n@pov_henson", "\nHenson"))
+        assert check_draft(dcfg, "pitch", subj, good.replace("Would you", "word " * 100 + "Would you"))
+        assert check_draft(dcfg, "followup", "", good.replace("Would you", "word " * 20 + "Would you"))
+        assert check_draft(dcfg, "reply", "", good.replace("Would you", "word " * 200 + "Would you")) == []
+        for personal in ("Call me at 416-555-0123.", "Ship to 12 Maple Grove Road.",
+                         "It is L3R 0A1.", "Flushing, NY 11355."):
+            assert check_draft(dcfg, "reply", "", good.replace("Would you", personal + " Would you")), personal
+        assert check_draft(dcfg, "reply", "", good.replace("Would you", "- one\n- two\nWould you"))
+        assert check_draft(dcfg, "reply", "", good.replace("over?", "over!!"))
+        assert check_draft(dcfg, "reply", "", "  \n ") == ["the body is empty"]
+        body_file = os.path.join(tmp, "body.txt")
+        with open(body_file, "w", encoding="utf-8") as f:
+            f.write(good)
+        with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
+            assert main(["check-draft", "--kind", "pitch", "--subject", subj, "--file", body_file]) == 0
+            assert main(["check-draft", "--kind", "pitch", "--subject", "hello", "--file", body_file]) == 2
+        assert "do not save this draft yet" in quiet.getvalue()
+
         # a missing column stops the run
         with open(path, "w", newline="") as f:
             csv.writer(f).writerow(["Brand", "Status"])
@@ -1319,6 +1470,12 @@ def main(argv=None):
     s = sub.add_parser("localdate", help="a Gmail timestamp in local time")
     s.add_argument("ts")
     s.set_defaults(fn=cmd_localdate)
+
+    s = sub.add_parser("check-draft", help="check an email's text before it is saved as a draft")
+    s.add_argument("--kind", required=True, choices=DRAFT_KINDS)
+    s.add_argument("--subject", default="", help="the subject line (a pitch needs one)")
+    s.add_argument("--file", help="file holding the body (default: read it from standard input)")
+    s.set_defaults(fn=cmd_check_draft)
 
     s = sub.add_parser("selftest", help="check the rules still behave")
     s.set_defaults(fn=cmd_selftest)

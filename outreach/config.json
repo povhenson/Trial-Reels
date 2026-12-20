@@ -17,6 +17,14 @@
     "gifted collab",
     "story feature"
   ],
+  "signoff": [
+    "Henson",
+    "@pov_henson"
+  ],
+  "max_words": {
+    "pitch": 150,
+    "followup": 70
+  },
   "gmail_label": "Brand Outreach",
   "gmail_label_id": "Label_1",
   "gmail_replied_label": "Brand Outreach/Replied",

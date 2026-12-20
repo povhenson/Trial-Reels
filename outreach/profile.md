@@ -1,6 +1,7 @@
 # Who the emails are from
 
-Every email is written as Henson, in the first person, and signed:
+Every email is written as Henson, in the first person, and ends with these two
+lines (the draft check insists on them):
 
 ```
 Henson
@@ -12,7 +13,9 @@ Henson
 Use only these. If a brand asks for something that is not here, say so in the
 run report and leave the answer for Henson; never fill a gap with a guess.
 
-- Handles: `@pov_henson` on Instagram and TikTok.
+- Handles: `@pov_henson` on Instagram and TikTok. In an email, point to his
+  pages by handle only (see "No web addresses" below). The addresses are here
+  for the run report, when Henson wants one to paste in himself:
   - https://www.instagram.com/pov_henson/
   - https://www.tiktok.com/@pov_henson
 - What he makes: short, relatable POV comedy about small everyday moments,
@@ -20,10 +23,11 @@ run report and leave the answer for Henson; never fill a gap with a guess.
 - Followers: about 9,300 on Instagram and about 9,300 on TikTok.
 - Reach on Instagram (checked 2026-12-19 against the connected account, last 90
   days): 8 reels passed 1 million views, and the biggest is at 3.1 million.
-  Reels he can link:
-  - https://www.instagram.com/reel/DeaOygQu0eW/ ("bro thinks hes shakespeare", 3.1M views)
-  - https://www.instagram.com/reel/DeiOU9DuUkr/ ("worst vs best feeling", 2.8M views)
-  - https://www.instagram.com/reel/DesBGOMusQy/ ("always the teacher's fault", 2.4M views)
+  Reels he can name in an email, by title and views (the addresses are for the
+  run report only, never for a draft):
+  - "bro thinks hes shakespeare", 3.1M views (https://www.instagram.com/reel/DeaOygQu0eW/)
+  - "worst vs best feeling", 2.8M views (https://www.instagram.com/reel/DeiOU9DuUkr/)
+  - "always the teacher's fault", 2.4M views (https://www.instagram.com/reel/DesBGOMusQy/)
 - TikTok views are much lower than Instagram's. Do not quote TikTok view
   numbers.
 - Where he is: Ontario, Canada. He can also receive packages in New York, USA.
@@ -66,8 +70,16 @@ tagged and the story marked as gifted. That is the whole offer for now:
 
 A teenager-friendly creator writing to a small brand: casual, direct, short.
 
-- Plain text. No bullet lists, no bold, no attachments, no tracking links.
-- A pitch is under 130 words. A follow-up is under 60.
+- Plain text. No bullet lists, no bold, no attachments.
+- No web addresses anywhere in a draft: no `https://` link, no `www.`, nothing
+  shaped like `name.com` (so not `instagram.com/pov_henson` either). When the
+  Gmail connector saves a draft, it rewrites every address it recognises into a
+  long Google redirect link, in plain text and behind HTML links alike, and
+  that is what the brand would receive. Handles are left alone, so point to
+  his pages by handle: "on Instagram or TikTok at @pov_henson". If a brand
+  asks for a link, give the handle, and put the address in the run report so
+  Henson can paste it into the draft himself before he sends it.
+- A pitch is at most 150 words. A follow-up is at most 70.
 - Open with who he is and what he wants. No "I hope this finds you well", no
   compliments he cannot back up.
 - Never say he owns, uses, bought or loves the product, or tell any story about
@@ -100,8 +112,7 @@ Your <product> looks like a real fit for my audience: <one specific reason
 that comes from the product itself>. Would you be open to sending one over? In
 return I'd feature it on my Instagram story, tag you, and mark it as gifted.
 
-My page: https://www.instagram.com/pov_henson/
-TikTok: https://www.tiktok.com/@pov_henson
+You can see the videos on Instagram or TikTok at @pov_henson.
 
 I'm in Ontario, Canada, and can also receive packages in the US. If someone
 else handles creators, I'd appreciate being pointed their way.
@@ -117,7 +128,8 @@ Each one is a reply in the same thread, worded differently from the last, and
 adds one small thing instead of repeating the pitch.
 
 1. Day 3: a two-line nudge. Restate the ask in one sentence.
-2. Day 7: link one reel from the list above so they can see the style.
+2. Day 7: name one reel from the list above, with its views, so they have
+   something specific to look for on his page. No link.
 3. Day 14: ask whether there is a better person or address for creator
    requests. Add: if it is not a fit, they can say so and he will stop writing.
 4. Day 30: a short check-in. Mention a fresh number only if this file has one.
@@ -134,6 +146,8 @@ Never guilt-trip, never write "per my last email", never pretend they replied.
   clothing or shoes also leave `[ADD SIZE]`.
 - They ask for numbers: give the facts above. They ask for a media kit:
   `[ATTACH MEDIA KIT]`.
+- They ask for a link to his page or to a video: give the handle or the
+  reel's title, and put the address in the run report for Henson to paste in.
 - They want more than a story, offer money, or send terms: a short friendly
   reply that he is interested and will look at the details. Agree to nothing.
 - They say no: no draft. Thank-you notes to a no are noise.
