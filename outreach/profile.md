@@ -60,6 +60,17 @@ tagged and the story marked as gifted. That is the whole offer for now:
   room decor, sports gear.
 - Mostly small and mid-sized brands. A well-known brand is fine now and then:
   at most one in a run, and only on days of the month that divide by 3.
+- Put first the brands that show they work with creators: a creator, PR or
+  ambassador page on their own website, a product launched recently, or an
+  address meant for it (`pr@`, `press@`, `influencers@`, `creators@`,
+  `partnerships@`). Ask the scout to look for these signs and to report which
+  one it saw.
+- The address must be one of those dedicated ones, or a named person the
+  brand lists for creators. Skip a brand whose only address is a generic inbox
+  (`info@`, `support@`, `hello@`, `contact@`, `sales@`, customer service): do
+  not pitch it, and list it in the run report in case Henson wants to write
+  himself. Tell the scout the same, because its own instructions still accept
+  a general inbox as second best.
 - The brand ships to Canada, and that has been verified. Henson is in Ontario,
   so "probably ships" is not enough: the scout's `ships_to` must show it from
   the brand itself (a shipping page or FAQ that names Canada, a Canadian
@@ -80,7 +91,7 @@ tagged and the story marked as gifted. That is the whole offer for now:
 
 ## How the emails sound
 
-A teenager-friendly creator writing to a small brand: casual, direct, short.
+A teenager-friendly creator writing to a small brand: casual, sharp, short.
 
 - Plain text. No bullet lists, no bold, no attachments.
 - No web addresses anywhere in a draft: no `https://` link, no `www.`, nothing
@@ -91,9 +102,15 @@ A teenager-friendly creator writing to a small brand: casual, direct, short.
   his pages by handle: "on Instagram or TikTok at @pov_henson". If a brand
   asks for a link, give the handle, and put the address in the run report so
   Henson can paste it into the draft himself before he sends it.
-- A pitch is at most 150 words. A follow-up is at most 70.
-- Open with who he is and what he wants. No "I hope this finds you well", no
-  compliments he cannot back up.
+- A pitch is under 95 words, counting the greeting and the sign-off (the
+  draft check counts them too). A follow-up is at most 70. Cut before you
+  pad: who he is, the numbers, the ask, the way out.
+- Nothing that sounds machine-written. Never use "I hope this finds you
+  well", "delve", "testament", "thrilled" or "elevate", in any form, and
+  leave out their cousins too ("excited to reach out", "I came across your
+  brand", "seamless", "game-changer", "synergy"). Write the way a teenager
+  would type it to a person.
+- Open with who he is and what he wants. No compliments he cannot back up.
 - Never say he owns, uses, bought or loves the product, or tell any story about
   himself that is not in this file. Say why the product fits his audience,
   using something specific about the product.
@@ -115,19 +132,16 @@ Subject: gifted collab? @pov_henson
 
 Hey <Brand> team,
 
-I'm Henson. I make short relatable POV videos for students and teens as
-@pov_henson (9.3k followers on both Instagram and TikTok). My reels travel a
-lot further than my follower count: 8 of them passed 1M views in the last 3
-months, and the biggest is at 3.1M.
+I'm Henson. I make relatable POV videos for students and teens as @pov_henson
+(9.3k on Instagram and TikTok). 8 of my reels passed 1M views in the last 3
+months; the biggest is at 3.1M.
 
-Your <product> looks like a real fit for my audience: <one specific reason
-that comes from the product itself>. Would you be open to sending one over? In
-return I'd feature it on my Instagram story, tag you, and mark it as gifted.
+Your <product> fits my audience: <one specific reason that comes from the
+product itself>. Would you be open to sending one over? I'd feature it on my
+Instagram story, tag you, and mark it as gifted.
 
-You can see the videos on Instagram or TikTok at @pov_henson.
-
-I'm in Ontario, Canada, and can also receive packages in the US. If someone
-else handles creators, I'd appreciate being pointed their way.
+I'm in Ontario, Canada. If someone else handles creators, please point me
+their way.
 
 Thanks,
 Henson
