@@ -77,9 +77,14 @@ repository's default branch. If the self-test fails, stop and report it.
 this is a short run. Do step 2 (it only changes your working copy and adds
 Gmail labels). Then do step 3, but draft an answer only for a thread whose
 newest message is from the brand, is under 3 days old and has no draft on it.
-Skip steps 4, 5 and 6, and put this first in the report: "The tracker was not
-updated and no pitches or follow-ups were drafted, because Google Sheets is not
-connected to Claude. Connect it in Settings, Connectors."
+Skip steps 4, 5 and 6, and put this first in the report, with the two steps
+spelled out: "The tracker was not updated and no pitches or follow-ups were
+drafted, because this session has no Google Sheets tools. 1. Connect Google
+Sheets at https://claude.ai/customize/connectors. 2. Start a new Claude Code
+session on this repository and send it: Take over the brand outreach schedule:
+follow outreach/HANDOVER.md on the branch claude/brave-curie-46q5j2." A session
+only gets the connectors that were connected when it started, which is why the
+new session is needed.
 
 ## Step 2: see what happened to the drafts
 
