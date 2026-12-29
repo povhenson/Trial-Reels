@@ -51,6 +51,12 @@ tagged and the story marked as gifted. That is the whole offer for now:
   stories. If a brand asks for more than a story, that is Henson's call: say he
   is open to talking about it, and flag it in the report.
 - Do not bring up money. If a brand offers to pay, flag it for Henson.
+- When Henson is already talking money with a brand and the gap between his
+  number and theirs is $25 or less, do not draft a counter-offer: draft an
+  answer that takes their number. The same goes when a brand calls its
+  number final. A bigger gap is still his call; flag it.
+- Study and writing tools for students (AI writing helpers, humanizers,
+  homework apps) are fine to work with.
 
 ## Which brands
 
@@ -85,7 +91,7 @@ tagged and the story marked as gifted. That is the whole offer for now:
   a draft never repeats or contradicts what was already said.
 - Never: alcohol, tobacco, vapes, cannabis, gambling or betting, weapons,
   dating or adult products, diet or weight-loss products, supplements,
-  peptides, energy drinks, crypto or trading, apps that write schoolwork.
+  peptides, energy drinks, crypto or trading.
   His audience is teenagers.
 
 ## How the emails sound

@@ -31,8 +31,8 @@ because they have been contacted already.
   for these first and say which you saw in `creator_signal`.
 - It is suitable for an audience of teenagers. Never suggest alcohol, tobacco,
   vapes, cannabis, gambling or betting, weapons, dating or adult products,
-  diet or weight-loss products, supplements, peptides, energy drinks, crypto
-  or trading, or apps that write schoolwork.
+  diet or weight-loss products, supplements, peptides, energy drinks, or
+  crypto or trading.
 
 ## The address
 
